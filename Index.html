@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Humphrey Vigo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding-top: 14px;
+            padding-left: 16px;
+        }
+
+        .entry {
+            margin-bottom: 96px;
+            font-size: 10pt;
+            line-height: 13pt;
+            font-weight: 400;
+            letter-spacing: 0.3px; /* Optical +30 tracking approximation */
+            display: flex;
+            gap: 24px;
+            align-items: flex-end;
+        }
+
+        .name {
+            font-weight: 400;
+            min-width: 120px;
+        }
+
+        .location {
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+            min-width: 30px;
+        }
+
+        .description-group {
+            display: flex;
+            gap: 5px;
+            align-items: flex-end;
+            min-width: 140px;
+        }
+
+        .description {
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+        }
+
+        .right-align {
+            text-align: right;
+        }
+
+        .email {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .email:hover {
+            color: #8faedd;
+            text-decoration: none;
+        }
+
+        /* Mobile adjustments - narrow layout */
+        @media screen and (max-width: 768px) {
+            .container {
+                padding-top: 11px;
+                padding-left: 12px;
+            }
+            
+            .entry {
+                margin-bottom: 110px;
+                gap: 22px;
+                font-size: 10pt;
+                line-height: 13pt;
+            }
+
+            .name {
+                min-width: 100px;
+            }
+            
+            .description-group {
+                min-width: 120px;
+            }
+        }
+
+        /* Very small screens */
+        @media screen and (max-width: 480px) {
+            .entry {
+                gap: 18px;
+                font-size: 9pt;
+                line-height: 12pt;
+            }
+
+            .name {
+                min-width: 80px;
+            }
+            
+            .description-group {
+                min-width: 100px;
+            }
+        }
+
+        /* Extra small screens - stack vertically if needed */
+        @media screen and (max-width: 360px) {
+            .entry {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+                margin-bottom: 80px;
+            }
+
+            .name, .location, .description-group, .email {
+                min-width: auto;
+                width: 100%;
+            }
+
+            .description-group {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        
+        function createEntry() {
+            return `
+                <div class="entry">
+                    <div class="name">Humphrey Vigo</div>
+                    <div class="location">
+                        <div>NY</div>
+                        <div>NY</div>
+                    </div>
+                    <div class="description-group">
+                        <div class="description">
+                            <div class="right-align">spatial</div>
+                            <div class="right-align">industrial</div>
+                            <div class="right-align">exhibition</div>
+                        </div>
+                        <div>design</div>
+                    </div>
+                    <div><a href="mailto:studio@humphreyvigo.com" class="email">studio@humphreyvigo.com</a></div>
+                </div>
+            `;
+        }
+
+        function loadInitialEntries() {
+            for (let i = 0; i < 20; i++) {
+                container.innerHTML += createEntry();
+            }
+        }
+
+        function loadMoreEntries() {
+            for (let i = 0; i < 5; i++) {
+                container.innerHTML += createEntry();
+            }
+        }
+
+        function handleScroll() {
+            if (container.scrollTop + container.clientHeight >= container.scrollHeight - 500) {
+                loadMoreEntries();
+            }
+        }
+
+        // Initialize
+        loadInitialEntries();
+        
+        // Add scroll listener
+        container.addEventListener('scroll', handleScroll);
+    </script>
+</body>
+</html>
